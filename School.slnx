@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/legacy/">
+    <Project Path="legacy/School.Legacy.Host/School.Legacy.Host.csproj" />
+    <Project Path="legacy/School.Legacy/School.Legacy.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/School.Api/School.Api.csproj" />
+    <Project Path="src/School.Gateway/School.Gateway.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/School.Legacy.Tests/School.Legacy.Tests.csproj" />
+    <Project Path="tests/School.Tests/School.Tests.csproj" />
+  </Folder>
+</Solution>

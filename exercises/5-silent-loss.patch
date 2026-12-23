@@ -1,0 +1,12 @@
+diff --git a/src/School.Api/Grades/GradeEndpoints.cs b/src/School.Api/Grades/GradeEndpoints.cs
+index c201135..2a0430d 100644
+--- a/src/School.Api/Grades/GradeEndpoints.cs
++++ b/src/School.Api/Grades/GradeEndpoints.cs
+@@ -47,7 +47,6 @@ internal static class GradeEndpoints
+         {
+             var change = changes[enrollment.Id];
+             enrollment.Score = change.Score;
+-            school.Entry(enrollment).Property(e => e.Version).OriginalValue = ToBytes(change.Version);
+         }
+ 
+         try

@@ -1,0 +1,8 @@
+.next/
+out/
+dist/
+test-results/
+measured/
+package-lock.json
+src/school/api.ts
+next-env.d.ts

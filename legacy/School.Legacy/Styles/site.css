@@ -1,0 +1,7 @@
+body { margin: 24px; font: 13px Verdana, sans-serif; color: #222; background: #eef1f6; }
+h1 { font-size: 20px; color: #1f3a6e; }
+table { border-collapse: collapse; background: #fff; }
+th { background: #1f3a6e; color: #fff; }
+th, td { padding: 4px 10px; border: 1px solid #aab4c8; text-align: left; }
+.score { width: 50px; }
+.invalid { border: 2px solid #b00020; background: #ffecec; }

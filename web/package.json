@@ -1,0 +1,43 @@
+{
+  "name": "school-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "types": "openapi-typescript ../docs/api/openapi.json -o src/school/api.ts --root-types --root-types-no-schema-prefix",
+    "types:check": "npm run -s types && git diff --exit-code src/school/api.ts",
+    "build": "next build && node scripts/protect.mjs && node scripts/stage.mjs",
+    "test": "vitest run",
+    "lint": "tsc --noEmit && eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "e2e": "playwright test",
+    "lighthouse": "node scripts/lighthouse.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.3",
+    "lighthouse": "13.9.1",
+    "openapi-typescript": "7.13.0",
+    "prettier": "3.10.3",
+    "sirv-cli": "3.0.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

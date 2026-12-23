@@ -1,0 +1,14 @@
+diff --git a/database/04-new-report.sql b/database/04-new-report.sql
+index 4671bb2..21ec00b 100644
+--- a/database/04-new-report.sql
++++ b/database/04-new-report.sql
+@@ -39,7 +39,8 @@ BEGIN
+         MAX(CASE WHEN r.Place = 1 THEN s.Name END) AS BestStudent
+     FROM Ranked AS r
+     JOIN dbo.Courses AS c ON c.Id = r.CourseId
+-    LEFT JOIN dbo.Students AS s ON s.Id = r.StudentId AND r.Place = 1
++    LEFT JOIN dbo.Students AS s ON s.Id = r.StudentId
++    WHERE r.Place = 1
+     GROUP BY c.Id, c.Name
+     ORDER BY c.Id;
+ END;

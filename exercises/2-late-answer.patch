@@ -1,0 +1,13 @@
+diff --git a/legacy/School.Legacy/Scripts/grades.js b/legacy/School.Legacy/Scripts/grades.js
+index 03bb0b9..6447d73 100644
+--- a/legacy/School.Legacy/Scripts/grades.js
++++ b/legacy/School.Legacy/Scripts/grades.js
+@@ -35,7 +35,7 @@
+     return function (course, text) {
+       var current = ++latest;
+       return $.getJSON('Search.ashx', { course: course, text: text }).then(function (found) {
+-        return current === latest ? found : null;
++        return found;
+       });
+     };
+   })();

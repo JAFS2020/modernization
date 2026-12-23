@@ -1,0 +1,16 @@
+diff --git a/legacy/School.Legacy/Grades.aspx.cs b/legacy/School.Legacy/Grades.aspx.cs
+index 6472cf1..4afac45 100644
+--- a/legacy/School.Legacy/Grades.aspx.cs
++++ b/legacy/School.Legacy/Grades.aspx.cs
+@@ -51,11 +51,6 @@ namespace School.Legacy
+         {
+             // Load runs on every visit, also when a button sends the page back. Without
+             // this check, the grid is filled again before Save and the changes are lost.
+-            if (IsPostBack)
+-            {
+-                return;
+-            }
+-
+             CourseList.DataSource = _gradebook.GetCourses();
+             CourseList.DataBind();
+             ShowStudents();

@@ -1,0 +1,103 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-wall: #ffb8ad;
+  --color-ink: #161616;
+  --color-blue: #1b3fc4;
+  --color-deep: #142f96;
+  --color-sun: #ffd02e;
+  --color-old: #d4d0c8;
+  --color-oldblue: #1f3a6e;
+  --color-bad: #a3121a;
+  --color-good: #0f6b2f;
+  --font-sans: var(--font-archivo), Arial, sans-serif;
+  --font-old: Verdana, Geneva, Tahoma, sans-serif;
+  --font-code: ui-monospace, Consolas, 'Liberation Mono', monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-wall text-ink overflow-x-clip font-sans text-[17px] leading-normal antialiased;
+  }
+
+  h1,
+  h2 {
+    font-stretch: 125%;
+    @apply text-balance font-black tracking-[-0.04em];
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    @apply outline-blue outline-4 outline-offset-2;
+  }
+}
+
+/* The curtain. The new window lies on the old one and is cut at the handle. */
+.curtain {
+  --cut: 50%;
+}
+
+.curtain-new {
+  clip-path: inset(0 0 0 var(--cut));
+}
+
+.curtain-rail {
+  left: var(--cut);
+}
+
+/* The visible handle shows the focus. */
+.curtain input[type='range'] {
+  outline: none;
+  appearance: none;
+  background: none;
+  pointer-events: none;
+}
+
+.curtain input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 56px;
+  height: 100px;
+  opacity: 0;
+  cursor: ew-resize;
+  pointer-events: auto;
+}
+
+.curtain input[type='range']::-moz-range-thumb {
+  width: 56px;
+  height: 100px;
+  opacity: 0;
+  cursor: ew-resize;
+  pointer-events: auto;
+}
+
+.curtain input[type='range']::-webkit-slider-runnable-track {
+  height: 100px;
+}
+
+.curtain:has(input[type='range']:focus-visible) .curtain-grip {
+  outline: 4px solid var(--color-blue);
+  outline-offset: 3px;
+}
+
+.lane.is-running {
+  animation: run var(--time) linear both;
+  transform-origin: left;
+}
+
+@keyframes run {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition: none !important;
+  }
+}
