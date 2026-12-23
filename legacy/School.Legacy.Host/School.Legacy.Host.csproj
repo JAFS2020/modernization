@@ -3,6 +3,8 @@
   <!-- Opens the old pages without installing IIS. ASP.NET needs the host next to the pages, in bin. -->
   <PropertyGroup>
     <TargetFramework>net48</TargetFramework>
+    <!-- Windows chooses this platform by itself. Written here, the locked versions are the same on every system. -->
+    <RuntimeIdentifiers>win-x86</RuntimeIdentifiers>
     <LangVersion>7.3</LangVersion>
     <OutputType>Exe</OutputType>
     <OutputPath>..\School.Legacy\bin\</OutputPath>
