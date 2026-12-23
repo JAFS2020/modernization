@@ -2,6 +2,13 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com). Versions: [Semantic Versioning](https://semver.org).
 
+## 1.0.1 - 2026-12-22
+
+### Fixed
+
+- The weight of the old page is now the one of a real Windows: 22 KB, not the 34 KB of Mono.
+- The locked versions are the same on Windows and Linux.
+
 ## 1.0.0 - 2026-12-22
 
 ### Added

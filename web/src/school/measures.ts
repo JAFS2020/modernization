@@ -6,7 +6,10 @@ import report from '@measured/report.json';
 export const MEASURES = {
   students: oldPage.students,
   oldBytes: oldPage.sentBytes + oldPage.receivedBytes,
-  viewStateBytes: oldPage.viewStateBytes,
+  /** It travels twice: to the server and back. */
+  viewStatePercent: Math.round(
+    ((2 * oldPage.viewStateBytes) / (oldPage.sentBytes + oldPage.receivedBytes)) * 100,
+  ),
   newBytes: newPage.sentBytes + newPage.receivedBytes,
   report,
 } as const;

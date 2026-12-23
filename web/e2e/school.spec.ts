@@ -62,7 +62,7 @@ test('the old page sends everything and goes white', async ({ page }) => {
   await expect(oldPage(page).getByRole('status')).toHaveText('Waiting for the server...');
   await expect(oldPage(page).getByRole('table')).toHaveCount(0);
   await expect(oldPage(page).getByRole('status')).toHaveText('Saved.');
-  await expect(page.locator('dl').first()).toContainText('34 KB');
+  await expect(page.locator('dl').first()).toContainText('22 KB');
 });
 
 for (const [side, position] of [

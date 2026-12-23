@@ -6,7 +6,7 @@ A gradebook from 2009, replaced screen by screen without stopping the school. **
 | --------------------------- | --------------------------- | ---------------------------------------- |
 | Screen                      | ASP.NET Web Forms, jQuery   | Next.js, React, TypeScript, Tailwind     |
 | Server                      | .NET Framework 4.8, ADO.NET | .NET 10, Entity Framework Core           |
-| To change one score         | 34 KB and a white page      | 160 bytes                                |
+| To change one score         | 22 KB and a white page      | 160 bytes                                |
 | Report over 600,000 marks   | 47,827 pages read           | 1,695 pages read                         |
 | Two teachers, the same grade | The last one erases the first | The second one is told and decides     |
 

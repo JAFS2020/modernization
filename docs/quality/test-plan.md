@@ -24,7 +24,7 @@ Measured on 22 December 2026:
 
 Lighthouse, on a simulated phone: performance 92, accessibility 100, best practices 100, SEO 100.
 
-The weight of the old page was measured with Mono. Windows writes the ViewState in another way, so its job prints its own numbers.
+The weight of the old page, 22 KB for each change, was measured on Windows with .NET Framework 4.8. Each run on GitHub prints it again. Mono writes a longer ViewState, so it does not update the number.
 
 ## Not covered
 

@@ -62,8 +62,8 @@ export function Curtain() {
       <p className="mt-3 max-w-[72ch]">
         One change costs {formatBytes(MEASURES.oldBytes)} on the old page and{' '}
         {formatBytes(MEASURES.newBytes)} on the new one, measured with a class of{' '}
-        {MEASURES.students}. About two thirds of the old weight is ViewState, a hidden copy of the
-        page.
+        {MEASURES.students}. About {MEASURES.viewStatePercent}% of the old weight is ViewState, a
+        hidden copy of the page.
       </p>
     </div>
   );

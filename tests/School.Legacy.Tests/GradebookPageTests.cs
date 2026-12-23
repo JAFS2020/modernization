@@ -90,10 +90,10 @@ public sealed partial class GradebookPageTests(OldSite site) : IClassFixture<Old
         var answer = await _browser.PostAsync(new Uri("Grades.aspx", UriKind.Relative), content);
         var received = (await answer.Content.ReadAsByteArrayAsync()).Length;
 
-        // Windows and Mono write the ViewState in a different way. GitHub shows this line in the summary.
+        // Only Windows updates the number, because Mono writes a longer ViewState. GitHub shows this line in the summary.
         Console.WriteLine($"::notice title=Old page::sent {sent}, received {received}, ViewState {form["__VIEWSTATE"].Length}");
         var file = Path.Combine(OldSite.Root, "web", "measured", "old-page.json");
-        if (Environment.GetEnvironmentVariable("UPDATE_DOCS") == "1")
+        if (OperatingSystem.IsWindows() && Environment.GetEnvironmentVariable("UPDATE_DOCS") == "1")
         {
             var numbers = new { students = 30, sentBytes = sent, receivedBytes = received, viewStateBytes = form["__VIEWSTATE"].Length };
             await File.WriteAllTextAsync(file, JsonSerializer.Serialize(numbers, JsonSerializerOptions.Web) + "\n");
