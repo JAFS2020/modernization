@@ -2,6 +2,12 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com). Versions: [Semantic Versioning](https://semver.org).
 
+## 1.0.2 - 2026-12-22
+
+### Security
+
+- The old page cannot be shown inside another site, and its cookie only travels encrypted. CodeQL found both.
+
 ## 1.0.1 - 2026-12-22
 
 ### Fixed

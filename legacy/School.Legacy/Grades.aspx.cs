@@ -23,6 +23,13 @@ namespace School.Legacy
             get { return int.Parse(CourseList.SelectedValue, CultureInfo.InvariantCulture); }
         }
 
+        /// <summary>No other site can show this page in a frame and steal the clicks.</summary>
+        protected override void OnInit(EventArgs e)
+        {
+            Response.AppendHeader("X-Frame-Options", "DENY");
+            base.OnInit(e);
+        }
+
         /// <summary>
         /// Stops forged forms. The same secret travels in a cookie and in the signed ViewState,
         /// so a form made by another person or another site does not match.
@@ -41,7 +48,7 @@ namespace School.Legacy
             {
                 var visitor = cookie == null ? Guid.NewGuid().ToString("N") : cookie.Value;
                 ViewState[VisitorCookie] = visitor;
-                Response.Cookies.Add(new HttpCookie(VisitorCookie, visitor) { HttpOnly = true, Secure = Request.IsSecureConnection });
+                Response.Cookies.Add(new HttpCookie(VisitorCookie, visitor) { HttpOnly = true, Secure = true });
             }
 
             base.OnPreLoad(e);

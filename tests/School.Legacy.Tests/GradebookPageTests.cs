@@ -12,7 +12,7 @@ public sealed partial class GradebookPageTests(OldSite site) : IClassFixture<Old
     private const string FirstScore = "StudentGrid$ctl02$Score";
 
     // It keeps the cookie that the forms are tied to.
-    private readonly HttpClient _browser = new() { BaseAddress = site.Address };
+    private readonly HttpClient _browser = Browser.Open(site.Address);
 
     public void Dispose() => _browser.Dispose();
 
@@ -65,11 +65,23 @@ public sealed partial class GradebookPageTests(OldSite site) : IClassFixture<Old
     public async Task A_form_of_one_person_is_useless_to_another()
     {
         var form = await OpenAsync();
-        using var stranger = new HttpClient { BaseAddress = site.Address };
+        using var stranger = Browser.Open(site.Address);
         await stranger.GetStringAsync(new Uri("Grades.aspx", UriKind.Relative));
 
         using var content = new FormUrlEncodedContent(form);
         Assert.False((await stranger.PostAsync(new Uri("Grades.aspx", UriKind.Relative), content)).IsSuccessStatusCode);
+    }
+
+    [Fact]
+    public async Task The_page_cannot_be_framed_and_its_cookie_only_travels_encrypted()
+    {
+        var cookies = new CookieContainer();
+        using var stranger = Browser.Open(site.Address, cookies);
+        using var answer = await stranger.GetAsync(new Uri("Grades.aspx", UriKind.Relative));
+
+        Assert.Equal("DENY", Assert.Single(answer.Headers.GetValues("X-Frame-Options")));
+        Assert.Contains(cookies.GetAllCookies(), cookie => cookie.Name == "Visitor");
+        Assert.All(cookies.GetAllCookies(), cookie => Assert.True(cookie is { Secure: true, HttpOnly: true }, cookie.Name));
     }
 
     [Fact]
